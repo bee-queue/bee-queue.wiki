@@ -22,3 +22,4 @@ Our decision factors included:
 - We needed to be able to disable unnecessary connections/events based on what the queue instance needed to do (`getEvents`, `sendEvents`, `isWorker` settings)
 - Kue and Bull inline their Lua scripts (they deserve their own files) and do not use [SCRIPT LOAD](http://redis.io/commands/script-load) to avoid sending the scripts over the network repeatedly.
 - The need to minimize the request-response latency as much as possible. The difference for a single request isn't significant when the server and/or worker are on the same machine as Redis, but as soon you go across the network, the difference can be significant.
+  - Most of our jobs run in under a second and we want to return the results immediately in the response, so optimizing for this use case is most important.
