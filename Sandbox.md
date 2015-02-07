@@ -9,7 +9,7 @@ job.on('succeeded', function (result) {
 });
 job.save();
 </pre>
-</td></tr><tr><td>
+</td><td>
 <pre lang="javascript">
 var Queue = require('bee-queue');
 var queue = new Queue('example');
