@@ -18,7 +18,7 @@ Our decision factors included:
 - Bull seemed to have some (admittedly very narrow) race condition windows which Bee Queue tries to avoid.
 - Bull uses promises throughout. This isn't a bad thing at all, but it's a preference.
 - Bull, though lighter than Kue, does still leave some optimizations on the table.
-- Bull does not support sending results back with Pub/Sub. This is for [understandable reasons](https://github.com/OptimalBits/bull#returning-job-completions), but it makes our first use case very difficult when we have more than one process sending jobs. Beyond that, the downsides to this approach don't really matter to our use case.
+- Bull does not support sending results back with Pub/Sub. This is for [understandable reasons](https://github.com/OptimalBits/bull/blob/master/PATTERNS.md#returning-job-completions), but it makes our first use case very difficult when we have more than one process sending jobs. Beyond that, the downsides to this approach don't really matter to our use case.
 - We needed to be able to disable unnecessary connections/events based on what the queue instance needed to do (`getEvents`, `sendEvents`, `isWorker` settings)
 - Kue and Bull inline their Lua scripts (they deserve their own files) and do not use [SCRIPT LOAD](http://redis.io/commands/script-load) to avoid sending the scripts over the network repeatedly.
 - The need to minimize the request-response latency as much as possible. The difference for a single request isn't significant when the server and/or worker are on the same machine as Redis, but as soon you go across the network, the difference can be significant.
